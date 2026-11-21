@@ -122,7 +122,7 @@ done
   job fails, re-run it).
 
 Never tag by hand and never edit `VERSION` or `CHANGELOG.md`. Before every
-release run, the `release-security-gate` skill runs (see `CLAUDE.md`).
+release run, the `release-security-gate` skill runs.
 
 Typical commit types here: `feat: add the template <name>` (new template),
 `fix(<name>): ...` (colour or contrast fix of a template),
