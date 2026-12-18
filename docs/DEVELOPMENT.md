@@ -108,8 +108,10 @@ done
 - **release** (only a manual run on `main` with `release` ticked: Actions →
   build → Run workflow, or `gh workflow run build.yml --ref main -f
   release=true`; pushing to `main` does not release, and the job waits for
-  build): semantic-release (`.releaserc.json`)
-  reads the Conventional Commits since the last tag. A `feat` gives a minor,
+  build): semantic-release (`.releaserc.json`; its engine
+  `@semantic-release/core` runs through `tools/release/release.mjs`, node >=
+  26.13, outside CI only as a dry run: `npm ci --prefix tools/release && node
+  tools/release/release.mjs`) reads the Conventional Commits since the last tag. A `feat` gives a minor,
   a `fix` or `perf` a patch, `!`/`BREAKING CHANGE` a major release; other
   types give none. It writes `VERSION` and `CHANGELOG.md`, commits
   `chore(release): vX.Y.Z [skip ci]`, tags `vX.Y.Z` and creates the GitHub
